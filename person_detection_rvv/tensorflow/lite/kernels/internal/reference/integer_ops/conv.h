@@ -126,11 +126,11 @@ inline void ConvPerChannel(
                                 vint16m8_t temp_mul = vmul_vv_i16m8(wide_vec_fl, temp_add, vl);
 
                                 // sum all the vector value too 32 bit wide variable.
-                                vint32m1_t dummy = vmv_v_x_i32m1(0, vl);
+                                vint32m1_t dummy = vmv_v_x_i32m1(0, 1);
                                 vint32m1_t result = vwredsum_vs_i16m8_i32m1(dummy, temp_mul, dummy, vl);
 
                                 int32_t sum = 0;
-                                vse32_v_i32m1(&sum, result, vl);
+                                vse32_v_i32m1(&sum, result, 1);
                                 acc += sum;
                             }
                         }
